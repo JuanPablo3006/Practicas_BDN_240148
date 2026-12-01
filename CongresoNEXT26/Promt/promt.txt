@@ -1,0 +1,65 @@
+Crea desde cero una aplicación web interactiva autocontenida en un solo archivo (`CongresoNEXT26/index.html`) dentro de la rama `congresonext26` para la bitácora personal del **2.º Congreso Internacional NEXT UTXJ 2026** (Área Tecnologías de la Información, 23 al 27 de noviembre de 2026), sin utilizar ni basarse en plantillas HTML previas.
+
+### 1. Identidad Visual, Diseño y Datos del Estudiante
+- Diseña una interfaz editorial moderna y limpia en modo claro con variables CSS personalizadas (`--ink: #172b32`, `--paper: #f4f7f5`, `--wine: #8c3150`, `--green: #197867`, `--mint: #dff1e9`), barra superior fija con efecto *backdrop-filter*, encabezado principal tipo *hero* con tarjeta lateral de resumen (`5 días · 24 actividades · Tu experiencia`) y tipografía `Inter` / `Plus Jakarta Sans`.
+- Incluye una sección de **Datos del estudiante** (con 4 campos editables distribuidos en grid: Nombre completo, Matrícula, Carrera / Programa Educativo y Grupo —sin campo de edad—) precargada por defecto con los siguientes datos:
+  - **Nombre completo:** `Juan Pablo Reyes Cruz`
+  - **Matrícula:** `240148`
+  - **Carrera / Programa Educativo:** `ITIID - Ingeniería en Tecnologías de la Información e Innovación Digital`
+  - **Grupo:** `A`
+
+### 2. Controles Interactivos, Persistencia e Impresión PDF
+- Implementa una barra de controles con filtros por día (**Todos**, **Lunes 23**, **Martes 24**, **Miércoles 25**, **Jueves 26**, **Viernes 27**), buscador en tiempo real por título o ponente, barra de progreso (`0 / 24 actividades completadas`) y botones para **Exportar Respaldo (JSON)**, **Importar JSON** e **Imprimir / Guardar PDF**.
+- Cada una de las **24 tarjetas de actividad** debe mostrar horario, insignia de modalidad, título, ponente(s), sede y **3 cajas de texto (`<textarea>`) autoajustables en altura**:
+  1. **Mis conclusiones**
+  2. **Mis puntos de interés**
+  3. **Mi meta personal**
+- Al final de la bitácora, añade una sección de **Conclusión general y compromiso post-congreso** con su respectiva caja de texto editable.
+- Todo el progreso (datos del estudiante, notas por actividad y conclusión general) debe guardarse automáticamente en `localStorage`.
+- Configura reglas `@media print` y eventos `beforeprint` / `afterprint` que conviertan temporalmente el contenido de los `<textarea>` en bloques `.print-value` visibles para que, al exportar a PDF desde el navegador, se oculten los botones de interfaz y se imprima todo el texto completo sin recortes.
+
+### 3. Galerías Fotográficas (Collage por Día) con Lightbox
+- Integra al final de cada bloque de día una **Galería fotográfica** en cuadrícula asimétrica responsiva vinculada a las rutas exactas dentro de `CongresoNEXT26/Imagenes/`:
+  - **Lunes:** `Imagenes/Lunes/` (`Conferencia1.png` a `Conferencia8.png`)
+  - **Martes:** `Imagenes/Martes/` (`Martes.jpeg`)
+  - **Miércoles:** `Imagenes/Miercoles/` (`Miercoles.jpeg`)
+  - **Jueves:** `Imagenes/Jueves/` (`Sesion1.png`, `Sesion2.png`)
+  - **Viernes:** `Imagenes/Viernes/` (`Viernes.jpeg`, `ViernesE.jpeg`, `ViernesN.jpeg`, `ViernesT.jpeg`, `ViernesX.jpeg`)
+- Al hacer clic en cualquier fotografía, debe abrirse un **visor modal (lightbox)** con navegación anterior/siguiente, cierre con teclado (`Escape`, `ArrowLeft`, `ArrowRight`) y pie de foto descriptivo.
+
+### 4. Programa Oficial de las 24 Actividades Precargadas
+Organiza la línea de tiempo agrupada por día con las siguientes 24 actividades exactas del programa oficial:
+
+**DÍA 01 — Lunes 23 de noviembre de 2026 (8 conferencias virtuales):**
+1. **09:00 a. m. - 10:00 a. m.** | *Conferencia Virtual* — "De las Palabras a la Inteligencia Artificial: PLN en Español" | Ponente: Dr. Víctor Giovanni Morales Trujillo | Sede: Modalidad Virtual.
+2. **10:00 a. m. - 11:00 a. m.** | *Conferencia Virtual* — "Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa" | Ponente: Dra. Yenny Villuendas-Rey | Sede: Modalidad Virtual.
+3. **11:00 a. m. - 12:00 p. m.** | *Conferencia Virtual* — "No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás" | Ponente: Mtra. Erika Vilches González (Microsoft) | Sede: Modalidad Virtual.
+4. **01:00 p. m. - 02:00 p. m.** | *Conferencia Virtual* — "Hackeando Mentes: La ingeniería Social y su impacto en México" | Ponente: MGTI. Ricardo Luis Ignacio Sánchez | Sede: Modalidad Virtual.
+5. **02:00 p. m. - 03:00 p. m.** | *Conferencia Virtual* — "Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable" | Ponente: Dr. Héctor Pérez-Urbina (Tlanextli Group) | Sede: Modalidad Virtual.
+6. **03:00 p. m. - 04:00 p. m.** | *Conferencia Virtual* — "IA en entornos de desarrollo reales" | Ponente: Ing. Irving Jahir Ramirez Flores | Sede: Modalidad Virtual.
+7. **04:00 p. m. - 05:00 p. m.** | *Conferencia Virtual* — "Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration" | Ponente: Mtro. Alexander Agudelo Cardenas | Sede: Modalidad Virtual.
+8. **05:00 p. m. - 06:00 p. m.** | *Conferencia Virtual* — "Análisis de datos para la toma de decisiones estratégicas" | Ponente: Dra. Lesly Katherin Herrera Riveros | Sede: Modalidad Virtual.
+
+**DÍA 02 — Martes 24 de noviembre de 2026 (1 conferencia magistral):**
+9. **09:00 a. m. - 10:00 a. m.** | *Conferencia Magistral* — "Que nadie robe tu sonrisa" | Ponente: Paco de las empanadas | Sede: Cancha Techada.
+
+**DÍA 03 — Miércoles 25 de noviembre de 2026 (6 conferencias presenciales):**
+10. **09:00 a. m. - 09:50 a. m.** | *Conferencia Presencial* — "Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales" | Ponente: Dr. Juan Carlos González Islas | Sede: Centro Cultural Xicotepec.
+11. **09:50 a. m. - 10:40 a. m.** | *Conferencia Presencial* — "Estado Actual de la Inteligencia Artificial" | Ponente: Dr. Felix Agustín Castro Espinoza | Sede: Centro Cultural Xicotepec.
+12. **10:40 a. m. - 11:30 a. m.** | *Conferencia Presencial* — "Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial" | Ponente: Ing. Sergio Cruz Molina | Sede: Centro Cultural Xicotepec.
+13. **12:00 p. m. - 12:50 p. m.** | *Conferencia Presencial* — "Machine Learning: aplicaciones en la salud" | Ponente: Dra. Abril Valeria Uriarte Arcia | Sede: Centro Cultural Xicotepec.
+14. **12:50 p. m. - 01:40 p. m.** | *Conferencia Presencial* — "La transición hacia el diagnóstico Médico Aumentado por IA" | Ponente: Dr. Antonio Alarcón Paredes | Sede: Centro Cultural Xicotepec.
+15. **01:40 p. m. - 02:30 p. m.** | *Conferencia Presencial* — "Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva" | Ponente: Dr. Elías Jesús Ventura Molina | Sede: Centro Cultural Xicotepec.
+
+**DÍA 04 — Jueves 26 de noviembre de 2026 (2 sesiones de taller):**
+16. **08:00 a. m. - 10:00 a. m.** | *Taller Presencial* — "Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Sesión I)" | Ponentes: M.C.I.C. Alan Carlos Curiel Consuelos, M.C.C. Antonello Garibaldi Rodríguez y D.C.C. Emmanuel Alejandro Ruiz Fonseca | Sede: Lab 1.
+17. **11:00 a. m. - 01:00 p. m.** | *Taller Presencial* — "Ingeniería de Prompts y LLMs: Integración de Modelos de Lenguaje Avanzados en Aplicaciones con Python (Sesión II)" | Ponentes: M.C.I.C. Alan Carlos Curiel Consuelos, M.C.C. Antonello Garibaldi Rodríguez y D.C.C. Emmanuel Alejandro Ruiz Fonseca | Sede: Lab 1.
+
+**DÍA 05 — Viernes 27 de noviembre de 2026 (7 conferencias magistrales):**
+18. **10:30 a. m. - 11:00 a. m.** | *Conferencia Magistral* — "Conferencia Magistral — Atleta Duilio Jared Carrillo González" | Ponente: Atleta Duilio Jared Carrillo González | Sede: Cancha Techada.
+19. **11:00 a. m. - 11:30 a. m.** | *Conferencia Magistral* — "¿IA-tu sabes?" | Ponente: L.S.C.A. Raúl Eduardo Gonzalez Argote | Sede: Cancha Techada.
+20. **11:30 a. m. - 12:00 p. m.** | *Conferencia Magistral* — "Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA" | Ponente: Ing. Fernando Alberto Aguilar Cano | Sede: Cancha Techada.
+21. **12:45 p. m. - 01:30 p. m.** | *Conferencia Magistral* — "¿De qué escuela vienes?" | Ponente: I.T.I.C. Rodolfo J. Cuevas Cabrera | Sede: Cancha Techada.
+22. **01:30 p. m. - 02:15 p. m.** | *Conferencia Magistral* — "Del Código al Dato: Construyendo la Tecnología del Futuro" | Ponente: Ing. Uriel Arturo Leal Romero | Sede: Cancha Techada.
+23. **02:15 p. m. - 03:00 p. m.** | *Conferencia Magistral* — "Más Allá del Producto: Personas, Procesos e Innovación" | Ponente: I.T.I.C. Edith Calva Pacheco | Sede: Cancha Techada.
+24. **03:00 p. m. - 03:45 p. m.** | *Conferencia Magistral* — "Ecosistemas Digitales" | Ponente: M.B.A. Perla Salcedo Sánchez | Sede: Cancha Techada.
